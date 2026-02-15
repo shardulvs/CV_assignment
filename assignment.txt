@@ -1,0 +1,51 @@
+Assignment 1
+
+Objective:
+Create a pipeline that stitches three or more different images into a single, unified panoramic
+image. You need to consider the geometry of the stitch as well as the visual consistency of the
+output.
+1. Data Collection
+a. Take at least three overlapping images using your phone camera.
+b. The images should be taken by rotating the phone around a fixed point (try to
+keep the optical center fixed).
+c. Make sure there is enough overlap (about 30-40%) between the left and center,
+and center and right images.
+
+2. Stitching Pipeline
+a. You are allowed to use standard libraries (such as OpenCV, NumPy, Matplotlib)
+for image I/O, matrix operations, and basic functions. But you are NOT allowed
+to use high-level automated stitching APIs (such as cv2.Stitcher).
+b. The following topics should be addressed in your implementation:
+● SIFT Feature Extraction: Use SIFT to detect and describe keypoints.
+● Feature Correspondence: Find and match points of interest between
+overlapping image pairs.
+● Geometric Transformation: Use the matched points to find the
+coefficients of the transformation matrix. You must be able to explain
+which transformation was used and how the matrix maps pixels from one
+image to another.
+● Robust Estimation: Ensure your transformation logic is robust against
+"noise" or incorrect matches (e.g. using RANSAC).
+● Image Warping: Project images into a common coordinate system
+using the calculated coefficients.
+● Iterative Processing: Repeat the above steps for all images in your set
+to build the final panorama (typically with the center image as the
+reference).
+
+3. Artifact Mitigation & Seamless Blending
+a. A "raw" stitch can cause visible seams because of exposure differences,
+vignetting, or slight misalignments (ghosting). You are supposed to:
+● Remove Seams: The transition between images should be seamless,
+invisible to the naked eye.
+● Deal with Intensity Differences: Make sure the brightness and color
+are uniform over the whole panorama.
+
+● Boundary Refinement: Use the right filtering or blending method to
+remove sharp boundaries and stitching artifacts.
+● Final Cleanup: The final panorama should be a clean rectangle with no
+holes (you can crop or pad as needed).
+
+Deliverables:
+● Original Photos: The three original photos from your phone.
+● Codebase: Code that clearly explains the logic step by step.
+● Show a comparison between a "naive" stitch (direct overlay) and your final processed
+paranoma in a small report while describing your work
